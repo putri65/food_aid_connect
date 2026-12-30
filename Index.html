@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Index.html</title>
+<meta name="claude:search" content="A clickable six-screen mobile app prototype for finding food aid and shelter. You can browse a centre, register a family, get a pass, follow a route and change accessibility settings. Colourful phone layout.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#e8f1f1;--bg:#fff;--ink:#14252b;--mute:#52666d;--line:#c9d8da;--teal:#0f6e6e;--orange:#b84a05;--green:#177a38;--blue:#2457c5;--purple:#6b3fa0;--on:#fff;--tint:#e4f0fb;--yellow:#fff0bd;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0d1719;--bg:#162327;--ink:#eef6f7;--mute:#a9bdc2;--line:#35494f;--tint:#1d3148;--yellow:#4a3d0c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:12px}
+nav.steps{display:flex;gap:6px;margin-bottom:10px}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.phone{width:100%;max-width:390px;background:var(--bg);border:8px solid #243b42;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;height:760px;max-height:88vh}
+header{background:var(--teal);color:#fff;padding:14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.2em}
+header button{background:transparent;color:#fff;border-color:#fff}
+main{flex:1;overflow:auto;padding:14px;zoom:var(--zoom,1)}
+section{display:none;flex-direction:column;gap:10px}section.on{display:flex}
+h2,p,ol{margin:0}h2{font-size:1.25em}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1}
+.card{border:2px solid var(--line);border-left:8px solid var(--green);border-radius:14px;padding:12px}
+.badge{color:var(--green);font-weight:700}
+.go{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.route{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.info{background:var(--tint);border-radius:12px;padding:12px}
+.warn{background:var(--yellow);border-radius:12px;padding:12px}
+input:not([type=checkbox]){width:100%;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+label.chk{display:flex;gap:8px;align-items:center;min-width:45%;min-height:36px}
+svg{width:100%;border-radius:12px;background:var(--tint)}
+footer{display:flex;border-top:2px solid var(--line)}footer button{flex:1;border:0;border-radius:0}
+footer button.cur{color:var(--on);background:var(--purple)}
+#msg{background:var(--purple);color:#fff;padding:8px 14px}#msg:empty{display:none}
+.hc{--ink:#000;--mute:#000;--bg:#fff;--line:#000;--tint:#fff;--yellow:#ff0;--teal:#003c3c;--orange:#7a2e00;--blue:#002a80;--green:#005218;--purple:#3d1466;color:var(--ink)}
+html{background:#0d1719;height:100%}
+body{background:#0d1719;height:100%}
+button{min-width:44px}
+main button,main input:not([type=checkbox]){min-height:calc(44px / var(--zoom,1))}
+label.chk{min-height:calc(44px / var(--zoom,1))}
+.phone{width:390px;max-width:100%;flex:1;min-height:0;max-height:844px}
+@media(max-width:500px){body{padding:0}nav.steps{margin:6px 0}.phone{width:100%;max-height:none;border:0;border-radius:0}}
+</style></head><body>
+<nav class="steps" aria-label="Screens"></nav>
+<div class="phone" id="phone">
+<header><button id="back" aria-label="Back">←</button><span id="title"></span></header>
+<div id="msg" role="status"></div>
+<main>
+<section>
+ <input aria-label="Search" placeholder="Search location or centre" id="search">
+ <div class="row" id="filters"><button aria-pressed="true" data-f="">All</button><button data-f="food">Food</button><button data-f="shelter">Shelter</button><button data-f="open">Open now</button></div>
+ <div class="row" id="views"><button aria-pressed="true">Split</button><button>Map</button><button>List</button></div>
+ <svg id="map" viewBox="0 0 300 130" role="img" aria-label="Map of nearby centres"><path d="M0 30 300 100M60 0 140 130M250 0 130 130M0 105 300 20" stroke="#fff" stroke-width="10"/><g fill="#b84a05"><circle cx="70" cy="45" r="9"/><circle cx="170" cy="60" r="14"/></g><circle cx="225" cy="95" r="9" fill="#6b3fa0"/></svg>
+ <div id="list">
+ <div class="card" data-t="food shelter open" data-n="kampung harmoni community hall"><p class="badge">✓ Verified · Available</p><h2>Kampung Harmoni Community Hall</h2><p>Food and water · 0.8 km (11 min walk)</p><p>Updated 10 min ago</p><button class="go" data-go="1">View details</button></div>
+ <div class="card" data-t="shelter" data-n="seri damai school" style="margin-top:10px;border-left-color:var(--purple)"><h2>Seri Damai School</h2><p>Shelter · 1.6 km · Full (sample)</p></div>
+ </div>
+</section>
+<section>
+ <h2>Kampung Harmoni Community Hall</h2><p class="badge">✓ Verified by Relief Partner</p><p>Available · Updated 10 min ago</p>
+ <div class="info"><p><b>Date and time</b><br>22 Dec 2026, 9:00 AM – 4:00 PM</p><p><b>Address</b><br>Jalan Harmoni, Zone B</p><p><b>Available items</b><br>🍛 Hot meals, 📦 dry food packs, 💧 drinking water, 🏠 family shelter</p></div>
+ <div class="row"><button data-say="Saved for offline viewing">Save offline</button><button class="route" data-go="4">View route</button></div>
+ <button class="go" data-go="2">Register / reserve slot</button>
+ <button data-say="Capacity report sent (demo)">Report capacity change</button>
+</section>
+<section>
+ <h2>Kampung Harmoni Hall</h2><p>Please enter simple details only.</p>
+ <label>Full name<input id="name" autocomplete="off"></label>
+ <label>Phone number (or SMS contact)<input id="tel" type="tel" autocomplete="off"></label>
+ <b>Family size</b><div class="row"><button id="minus" aria-label="Fewer">−</button><button id="size" tabindex="-1">3 people</button><button id="plus" aria-label="More">+</button></div>
+ <b>Special needs</b><div class="row"><label class="chk"><input type="checkbox">👵 Older adult</label><label class="chk"><input type="checkbox">♿ Disability</label><label class="chk"><input type="checkbox">🍼 Baby food</label><label class="chk"><input type="checkbox">🦯 Mobility aid</label></div>
+ <button class="go" id="confirm">Confirm registration</button>
+</section>
+<section style="text-align:center">
+ <p class="badge" style="font-size:3em">✓</p><h2>Your food aid slot is saved</h2><p id="who"></p>
+ <svg id="qr" viewBox="-2 -2 25 25" style="width:150px;margin:auto;background:#fff" role="img" aria-label="Sample QR code"></svg>
+ <b>REF: FAC-2026-08</b><p>Kampung Harmoni Community Hall<br>22 Dec 2026, 9:00 AM – 4:00 PM</p>
+ <p class="info">✓ Saved for offline viewing</p>
+ <button class="route" data-go="4">See collection steps and route</button><button data-go="0">Back to home</button>
+</section>
+<section>
+ <p class="info">✓ Offline route ready · 0.8 km, about 11 min walk</p>
+ <svg viewBox="0 0 300 140" role="img" aria-label="Route from you to the hall"><path d="M0 100H300M65 0 40 140M160 0V140" stroke="#fff" stroke-width="10"/><path d="M45 120 60 100H160V35H250" fill="none" stroke="#2457c5" stroke-width="5" stroke-dasharray="9 5"/><circle cx="45" cy="120" r="9" fill="#177a38"/><text x="255" y="44" font-size="28">🏠</text></svg>
+ <ol><li>Walk straight along Main Road</li><li>Turn left at the Clinic gate</li><li>Show your REF code or QR code</li><li>Collect your pack at East Counter</li></ol>
+ <p class="warn">⚠ Safety note: use main, well-lit streets</p>
+ <button class="go" data-go="5">Need help?</button>
+</section>
+<section>
+ <b>Language</b><div class="row" id="lang"><button aria-pressed="true">English</button><button>Bahasa Melayu</button><button>தமிழ்</button></div>
+ <b>Text size</b><div class="row" id="zoom"><button data-z=".9">A−</button><button data-z="1" aria-pressed="true">A</button><button data-z="1.2">A+</button></div>
+ <button id="hc" aria-pressed="false">High contrast mode: off</button>
+ <button id="voice" aria-pressed="false">Simple voice readout: off</button>
+ <b>Emergency and updates</b>
+ <button data-say="Report sent (demo)">Report a closed or full centre</button>
+ <p class="warn">📞 Helpline: 999 or NGO desk</p>
+ <button data-go="3">Saved offline items (1)</button>
+</section>
+</main>
+<footer><button data-go="0">🧭 Explore</button><button data-go="3">🔖 Saved</button><button data-go="5">❓ Help</button></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const T=['Explore','Aid details','Registration','Confirmation','Route and steps','Help and settings'];
+let cur=0,hist=[],n=3,voice=false,f='';
+T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=t;b.setAttribute('aria-label',t);b.onclick=()=>go(i);$('.steps').append(b)});
+function speak(t){if(voice&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
+function say(t){$('#msg').textContent=t;speak(t);clearTimeout(say.t);say.t=setTimeout(()=>$('#msg').textContent='',2500)}
+function go(i,back){if(!back&&i!==cur)hist.push(cur);cur=i;all('section').forEach((s,j)=>s.classList.toggle('on',i===j));all('.steps button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));all('footer button').forEach(b=>b.classList.toggle('cur',+b.dataset.go===i));$('#title').textContent=i?T[i]:'Food Aid Connect';$('#back').hidden=!i;$('main').scrollTop=0;speak(T[i])}
+all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+all('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+$('#back').onclick=()=>go(hist.pop()||0,true);
+function pick(id,fn){all(id+' button').forEach(b=>b.onclick=()=>{all(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+function filter(){const q=$('#search').value.toLowerCase();all('.card').forEach(c=>c.hidden=!(c.dataset.t.includes(f)&&c.dataset.n.includes(q)))}
+pick('#filters',b=>{f=b.dataset.f;filter()});$('#search').oninput=filter;
+pick('#views',b=>{$('#map').style.display=b.textContent==='List'?'none':'';$('#list').hidden=b.textContent==='Map'});
+pick('#zoom',b=>$('main').style.setProperty('--zoom',b.dataset.z));
+pick('#lang',b=>say(b.textContent==='English'?'English selected':'Translation not included in this demo'));
+const size=()=>$('#size').textContent=n+(n>1?' people':' person');
+$('#minus').onclick=()=>{n=Math.max(1,n-1);size()};$('#plus').onclick=()=>{n=Math.min(20,n+1);size()};
+$('#confirm').onclick=()=>{const a=$('#name').value.trim(),p=$('#tel').value.trim();if(!a||!p)return say('Please enter your name and phone number');$('#who').textContent=a+', '+$('#size').textContent;go(3)};
+function toggle(id,label,fn){$(id).onclick=()=>{const on=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',on);$(id).textContent=label+(on?': on':': off');fn(on)}}
+toggle('#hc','High contrast mode',on=>$('#phone').classList.toggle('hc',on));
+toggle('#voice','Simple voice readout',on=>{voice=on;speak('Voice readout on')});
+let q='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){const c=[[0,0],[14,0],[0,14]].find(([a,b])=>x>=a-1&&x<a+8&&y>=b-1&&y<b+8);let d=(x*7+y*13+x*y)%3===0;if(c){const m=Math.max(Math.abs(x-c[0]-3),Math.abs(y-c[1]-3));d=m<=1||m===3}if(d)q+=`M${x} ${y}h1v1h-1z`}
+$('#qr').innerHTML=`<path fill="#000" d="${q}"/>`;
+go(0);
+</script>
+</body></html>
